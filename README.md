@@ -1,6 +1,6 @@
 # TAZU
 
-TAZU is an early-stage ride-hailing web prototype hosted on GitHub Pages with Supabase authentication and ride-request storage.
+TAZU is an early-stage ride-hailing web app hosted on GitHub Pages with Supabase authentication, ride-request storage, and installable Android PWA support. It remains a controlled test build—not ready for public passenger transport.
 
 ## Live prototype
 
@@ -63,7 +63,8 @@ Replace the example secret locally with your real test secret; do not literally 
 - Card/bank-transfer payment processing is not integrated. A selected payment method is stored as ride metadata only; no money is taken.
 - Live driver GPS tracking, reliable matching, route/fare calculation, notifications, trip sharing, identity verification, refunds, and support workflows are not complete.
 - The map route and demo earnings are illustrative. Local demo data is not the same as a real cloud transaction or payout.
-- The app currently uses a non-caching service worker placeholder so it does not deliberately serve stale app files.
+- The app now has an installable PWA manifest, a TAZU app icon, and network-first caching for the basic app shell. Cloud sign-in, booking, payments, maps, and live rides require connectivity.
+- Android installation: open the app in Chrome and use the in-app **Install app** button when available, or Chrome menu → **Add to Home screen** / **Install app**.
 
 ## Suggested next milestones
 
