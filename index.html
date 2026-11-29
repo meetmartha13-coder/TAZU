@@ -8,7 +8,7 @@
 </style>
 </head>
 <body><div class="app">
-<header class="top"><div><div class="brand"><div class="logo">T</div>TAZU</div><div class="tag">RIDE · PAY · MOVE FORWARD</div></div><div class="topright"><span class="pill">Nigeria · ₦ NGN</span><span class="pill">● TAZU</span></div></header>
+<header class="top"><div><div class="brand"><div class="logo">T</div>TAZU</div><div class="tag">RIDE · PAY · MOVE FORWARD</div></div><div class="topright"><button id="tazuInstallButton" class="pill hidden" type="button" style="background:#fff;color:#087443;font-weight:800;border:0">Install app</button><span class="pill">Nigeria · ₦ NGN</span><span class="pill">● TAZU</span></div></header>
 <main class="main">
 <section class="panel booking"><h1>Where are you going?</h1><p class="sub">Book a ride with clear fares and transparent driver earnings.</p>
 <div class="tabs"><button id="passTab" class="active" onclick="setMode('passenger')">Passenger</button><button id="driverTab" onclick="setMode('driver')">Driver</button></div>
@@ -164,5 +164,22 @@ function initMap(){
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
  document.getElementById('mapCaption').textContent='Enter pickup and destination to display your real route';
 }
-window.addEventListener('load',()=>{initMap();refreshPassengerAuth();refreshCloudPassengerRide();setInterval(()=>{if(mode==='driver')loadCloudDriverRides();if(mode==='passenger')refreshCloudPassengerRide()},5000)});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+window.addEventListener('load',()=>{initMap();refreshPassengerAuth();refreshCloudPassengerRide();setInterval(()=>{if(mode==='driver')loadCloudDriverRides();if(mode==='passenger')refreshCloudPassengerRide()},5000)});let tazuInstallPrompt=null;
+const installBtn=document.getElementById('tazuInstallButton');
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();tazuInstallPrompt=event;
+ if(installBtn)installBtn.classList.remove('hidden');
+});
+if(installBtn)installBtn.addEventListener('click',async()=>{
+ if(!tazuInstallPrompt){
+  showToast('To install TAZU: Chrome menu ⋮ → Add to Home screen or Install app.');
+  return;
+ }
+ tazuInstallPrompt.prompt();
+ const choice=await tazuInstallPrompt.userChoice;
+ if(choice?.outcome==='accepted')showToast('TAZU installation accepted. Look for the app icon on your home screen.');
+ tazuInstallPrompt=null;installBtn.classList.add('hidden');
+});
+window.addEventListener('appinstalled',()=>{if(installBtn)installBtn.classList.add('hidden');showToast('TAZU installed successfully.');});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').then(reg=>{reg.update().catch(()=>{});}).catch(()=>{});
 </script></body></html>
